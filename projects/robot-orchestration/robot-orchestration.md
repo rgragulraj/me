@@ -23,7 +23,11 @@ For example, an instruction to move one cube beside another may call a pick skil
 
 ## Questions we are working through
 
-How do we make one skill start reliably where the previous skill ends? How can the orchestrator detect a failed action and recover? Can the same small library handle new object positions and longer tasks while using less compute than a separate end-to-end policy for each task? These are the questions guiding our experiments.
+1. **Can a small library of skills handle new tasks and recover from failures?** Can the robot reuse the same grasp, carry, and place skills for sorting and stacking, verify each handoff, and recover from a missed grasp without restarting?
+2. **How well do skills trained in simulation transfer to the real robot?** Can the SO-101 reuse a simulated skill across new object poses, and how much real-world data does it need to close any performance gap?
+3. **How accurately can a live digital twin track the physical workspace?** Can joint feedback and camera observations keep the simulated arm, objects, and targets aligned with the real scene closely enough to support the task?
+4. **Can the robot use its live twin to adapt while a task is underway?** If the placement tray shifts while the robot is carrying a cube, can it update the simulated scene, check a revised path, and finish the placement without starting over?
+5. **Can orchestration reduce compute without sacrificing task success?** We plan to compare the reusable-skill approach with separate end-to-end policies on the same multi-step tasks.
 
 ## Tools
 
