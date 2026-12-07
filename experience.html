@@ -180,7 +180,7 @@
         }
 
         .connect-line a {
-            color: #fff;
+            color: #ffd700;
             text-decoration: none;
             font-weight: 600;
             letter-spacing: 0.02em;
@@ -228,6 +228,46 @@
             margin-bottom: 1rem;
         }
 
+        .role-timeline {
+            list-style: none;
+            margin: 0 0 1.25rem 0.4rem;
+            padding: 0 0 0 1.5rem;
+            border-left: 2px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .role-timeline li {
+            position: relative;
+            padding-bottom: 1.25rem;
+        }
+
+        .role-timeline li:last-child {
+            padding-bottom: 0;
+        }
+
+        .role-timeline li::before {
+            content: '';
+            position: absolute;
+            left: calc(-1.5rem - 5px);
+            top: 0.45rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffd700;
+        }
+
+        .role-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 0 0 0.2rem;
+        }
+
+        .role-dates {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0;
+        }
+
         .experience-desc {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 1rem;
@@ -241,7 +281,7 @@
         }
 
         .experience-desc a {
-            color: #fff;
+            color: #ffd700;
             text-decoration: none;
             position: relative;
             font-weight: 500;
@@ -460,6 +500,12 @@
             </header>
             <ul class="experience-list">
             <li class="experience-item">
+                <h2 class="experience-title">School of Manufacturing Systems and Networks (MSN), Arizona State University</h2>
+                <div class="experience-meta">Lab Assistant · Present</div>
+                <p class="experience-desc">I support professors as they use a wide range of manufacturing equipment for hands-on work in the lab.</p>
+                <p class="experience-desc">Learn more about the school <a href="https://msn.engineering.asu.edu/" target="_blank" rel="noopener noreferrer">here</a>.</p>
+            </li>
+            <li class="experience-item">
                 <h2 class="experience-title">LENS Lab, ASU School of Computing and Augmented Intelligence (SCAI)</h2>
                 <div class="experience-meta">Student Researcher · 3/2026 – Present</div>
                 <p class="experience-desc">Currently working on increasing the success rate of precise manipulation tasks on low-cost hardware using lightweight policies like ACT. I am conducting this research under Professor <a href="https://au.linkedin.com/in/ransalu" target="_blank" rel="noopener noreferrer">Ransalu Senanayake</a>.</p>
@@ -467,8 +513,17 @@
             </li>
             <li class="experience-item">
                 <h2 class="experience-title">The Innovation Hub, Arizona State University</h2>
-                <div class="experience-meta">Lab Technician · 3/2024 – Present</div>
-                <p class="experience-desc">I manage daily lab operations and equipment maintenance, overseeing safety protocols and resource availability so students can work without interruption. I also run hands-on workshops on 3D printing, laser cutting, and fabrication tools, and maintain and repair lab equipment to keep everything running smoothly.</p>
+                <ol class="role-timeline" aria-label="Innovation Hub roles">
+                    <li>
+                        <h3 class="role-title">Senior Laboratory Technician</h3>
+                        <p class="role-dates">Aug 2026 – Present</p>
+                    </li>
+                    <li>
+                        <h3 class="role-title">Laboratory Technician</h3>
+                        <p class="role-dates">Apr 2024 – Aug 2026</p>
+                    </li>
+                </ol>
+                <p class="experience-desc">I manage daily lab operations, maintain equipment, and help keep the space safe and ready for students. I also lead hands-on workshops on 3D printing, laser cutting, and fabrication tools.</p>
                 <p class="experience-desc">Learn more about the space <a href="https://poly.engineering.asu.edu/innovation-hub/innovation-hub-equipment/" target="_blank" rel="noopener noreferrer">here</a>.</p>
             </li>
             <li class="experience-item">
