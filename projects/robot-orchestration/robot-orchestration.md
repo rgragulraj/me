@@ -14,21 +14,8 @@ Training a separate policy for every robot task takes new data and work for each
 
 For example, an instruction to move one cube beside another may call a pick skill, a movement skill, and a place skill in sequence. The orchestrator must check whether each step actually worked before it continues.
 
-## What we are building
-
-- **Simulation and evaluation:** SO-101 tasks in MuJoCo, with scenarios that range from tabletop manipulation to containers, drawers, doors, and tools.
-- **Reusable skills:** Short policies for actions such as reaching, grasping, moving, and placing objects. Each skill has a defined starting state and operating range.
-- **Orchestration:** A planner that selects skills from a natural-language goal and uses new camera observations to decide what to do next.
-- **Physical robot work:** A path from simulation policies to the SO-101 arm, including camera and motor calibration, policy execution, and real-world evaluation. Reliable physical task completion is still being tested.
 
 ## Questions we are working through
 
-1. **Can a small library of skills handle new tasks and recover from failures?** Can the robot reuse the same grasp, carry, and place skills for sorting and stacking, verify each handoff, and recover from a missed grasp without restarting?
-2. **How well do skills trained in simulation transfer to the real robot?** Can the SO-101 reuse a simulated skill across new object poses, and how much real-world data does it need to close any performance gap?
-3. **How accurately can a live digital twin track the physical workspace?** Can joint feedback and camera observations keep the simulated arm, objects, and targets aligned with the real scene closely enough to support the task?
-4. **Can the robot use its live twin to adapt while a task is underway?** If the placement tray shifts while the robot is carrying a cube, can it update the simulated scene, check a revised path, and finish the placement without starting over?
-5. **Can orchestration reduce compute without sacrificing task success?** We plan to compare the reusable-skill approach with separate end-to-end policies on the same multi-step tasks.
+How do we make one skill start reliably where the previous skill ends? How can the orchestrator detect a failed action and recover? Can the same small library handle new object positions and longer tasks while using less compute than a separate end-to-end policy for each task? These are the questions guiding our experiments.
 
-## Tools
-
-Python · MuJoCo · SO-101 · Robot learning · Vision-language models · Sim-to-real evaluation
