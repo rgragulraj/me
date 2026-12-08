@@ -1,6 +1,6 @@
 ---
 title: "Segmented Policy Execution on the SO101 Arm Using the LeRobot Framework"
-date: "March 2026 - Ongoing"
+date: "March 2026 – August 2026"
 summary: "Ongoing work on segmented policy execution for the SO101 robotic arm using the LeRobot framework."
 ---
 

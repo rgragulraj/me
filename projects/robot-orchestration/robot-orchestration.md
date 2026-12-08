@@ -1,6 +1,6 @@
 ---
 title: "Robot-Orchestration"
-date: "2026 – Present"
+date: "August 2026 – Present"
 summary: "Building a library of reusable robot skills and an orchestrator that combines them to carry out multi-step instructions on the SO-101 arm."
 ---
 

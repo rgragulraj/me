@@ -1,6 +1,6 @@
 ---
 title: "SCARA Manipulator"
-date: "Fall 2025"
+date: "August 2025 – December 2025"
 summary: Fully autonomous 3-DOF pick-and-place manipulator for EGR 455—inverse kinematics, OpenCV localization, Cypress PSoC embedded control, and electromagnet end-effector.
 ---
 

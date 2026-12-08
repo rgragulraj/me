@@ -1,6 +1,6 @@
 ---
 title: "Project Canopy"
-date: "Summer 2025"
+date: "June 2025 – July 2025"
 summary: AI-powered dashboard for small-scale retail shops featuring automated data sorting, cleaning, and visual analytics.
 ---
 

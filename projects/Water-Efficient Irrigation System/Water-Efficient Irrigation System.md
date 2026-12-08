@@ -1,6 +1,6 @@
 ---
 title: "Water-Efficient Irrigation System"
-date: "Fall 2025"
+date: "August 2025 – December 2025"
 summary: Fully autonomous irrigation system for EGR 304—PIC18 microcontrollers, capacitive soil moisture sensing, multi-board communication, and custom PCB design.
 ---
 

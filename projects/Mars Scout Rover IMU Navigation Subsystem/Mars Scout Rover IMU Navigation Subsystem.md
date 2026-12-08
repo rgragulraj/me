@@ -1,6 +1,6 @@
 ---
 title: "Mars Scout Rover: IMU Navigation Subsystem"
-date: "Spring 2026"
+date: "January 2026 – May 2026"
 summary: Designed and built my own IMU navigation board for a team Mars rover, from circuit and PCB to hand-soldered bring-up and firmware, so the rover always knows how it’s tilted and pointed.
 ---
 
