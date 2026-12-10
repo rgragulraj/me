@@ -252,6 +252,57 @@
             margin-top: 0;
         }
 
+        .project-content [data-carousel-index] img {
+            cursor: zoom-in;
+        }
+
+        .project-content [data-carousel-index] img:focus-visible {
+            outline: 3px solid #ffd700;
+            outline-offset: 3px;
+        }
+
+        .image-viewer {
+            width: min(96vw, 1400px);
+            max-width: none;
+            max-height: 96vh;
+            padding: 2.5rem 1rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: #11163d;
+            color: #fff;
+            margin: auto;
+            text-align: center;
+        }
+
+        .image-viewer::backdrop {
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .image-viewer img {
+            display: block;
+            max-width: 100%;
+            max-height: calc(96vh - 6rem);
+            margin: auto;
+            object-fit: contain;
+        }
+
+        .image-viewer figcaption {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .image-viewer-close {
+            position: absolute;
+            top: 0.25rem;
+            right: 0.5rem;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
         .project-content blockquote {
             border-left: 3px solid rgba(255, 255, 255, 0.3);
             padding-left: 1rem;
@@ -421,6 +472,14 @@
         </div>
     </main>
 
+    <dialog class="image-viewer" id="imageViewer" aria-label="Enlarged project image">
+        <button type="button" class="image-viewer-close" id="imageViewerClose" aria-label="Close image">×</button>
+        <figure>
+            <img id="imageViewerImage" alt="">
+            <figcaption id="imageViewerCaption"></figcaption>
+        </figure>
+    </dialog>
+
     <script>
         // Parse frontmatter from markdown content
         function parseFrontmatter(markdown) {
@@ -544,7 +603,13 @@
                         const path = href.startsWith('./') ? href.slice(2) : href;
                         return '<a' + attrs + ' href="' + base + path + '"';
                     });
-                    document.getElementById('projectContent').innerHTML = html;
+                    const content = document.getElementById('projectContent');
+                    content.innerHTML = html;
+                    content.querySelectorAll('[data-carousel-index] img').forEach(image => {
+                        image.tabIndex = 0;
+                        image.setAttribute('role', 'button');
+                        image.setAttribute('aria-label', `Enlarge image: ${image.alt || 'project image'}`);
+                    });
                 } else {
                     // Fallback if marked.js hasn't loaded
                     document.getElementById('projectContent').innerHTML = `<pre>${body}</pre>`;
@@ -559,6 +624,36 @@
 
         // Load project on page load
         loadProject();
+
+        const projectContent = document.getElementById('projectContent');
+        const imageViewer = document.getElementById('imageViewer');
+        const imageViewerImage = document.getElementById('imageViewerImage');
+        const imageViewerCaption = document.getElementById('imageViewerCaption');
+
+        function openImageViewer(image) {
+            imageViewerImage.src = image.currentSrc || image.src;
+            imageViewerImage.alt = image.alt;
+            imageViewerCaption.textContent = image.alt;
+            imageViewer.showModal();
+        }
+
+        projectContent.addEventListener('click', event => {
+            const image = event.target.closest('[data-carousel-index] img');
+            if (image) openImageViewer(image);
+        });
+
+        projectContent.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            const image = event.target.closest('[data-carousel-index] img');
+            if (!image) return;
+            event.preventDefault();
+            openImageViewer(image);
+        });
+
+        document.getElementById('imageViewerClose').addEventListener('click', () => imageViewer.close());
+        imageViewer.addEventListener('click', event => {
+            if (event.target === imageViewer) imageViewer.close();
+        });
 
         // Mobile menu toggle functionality
         const menuButton = document.getElementById('menuButton');
